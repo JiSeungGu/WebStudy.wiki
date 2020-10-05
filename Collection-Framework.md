@@ -25,4 +25,5 @@
 	 *  => 클래스를 미리 메모리할당을 하고 키를 이용해서 할당된 주소를 찾아서 사용(Spring)
 	 *  => 웹에서 사용되는 request,response,session,cookie ==> Map방식을 이용 (키, 값)
 	 *  
-	 *  =====================> Collection FrameWork
+	 *  =====================> Collection FrameWork : 데이터를 모아서 처리하기 쉽게 제공 
+	 *  						=라이브러리 => 표준화
