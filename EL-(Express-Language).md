@@ -88,11 +88,13 @@ $(id ne 'admin')<br>
 <c:set var="id" value="admin"> c가 나오면 변수를 선언할 수 있음<br>
 ==> REQUEST.setAttribute("id",admin) 와 똑같은 말<br>
 id = var(키명)<br>
-admin = value<br>			
+admin = value<br>
+
+		
 **2. 제어문**<br>
-2-1) for 문 <br>
-<c:if test="조건문"> <br>
-<c:for var="i" begin="1" end="10" step="1">  == for(int i=1;i<=10;i++) <br>
+### 2-1) for 문 <br>
+*<c:if test="조건문"> <br>
+*<c:for var="i" begin="1" end="10" step="1">  == for(int i=1;i<=10;i++) <br>
 * end는 포함된 숫자 이다.<br>
 * step은 '증가'는 가능하지만 '감소'는 **불가능** 하다 <br>
 * step="1"은 생략이 가능하다 (default 자동 1씩 증가) <br>
