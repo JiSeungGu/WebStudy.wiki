@@ -53,6 +53,7 @@ application.setAttribute("id", "admin3");<br>
 ${id}의 출력은 ==> admin1값이 출력된다.<br>
 한페이지에서 저장하고 사용하려면 request 모든 페이지에서 사용하려면 application, session을 사용하다.<br>
 
+
 ***
 
 ## **Core**<br>
