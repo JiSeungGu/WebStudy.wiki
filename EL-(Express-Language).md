@@ -12,6 +12,7 @@ EL + JSTL ==> 스피링에서는 출력용으로 사용
 스프링 : 데이터베이스, 기타 자바 기능을 관리,  출력은 JSP로 출력을 한다 => EL, JSTL ( '<%=' 을 사용하지 않고 제공하는 기능을 사용한다)
 
 ** <% %> 형식이 아닌 태그형의 프로그램으로 전환! **
+- 따라서  html위에서 변수를 전달받는 부분도 <% 으로 설정하면 안된다.
 
 ==> EL 사용 방법 [( <% %> )는 모든 내용이 사라진다] => 선언문 
   => ${}
@@ -47,6 +48,60 @@ application.setAttribute("sex",sex);<br>
 Ex) <br>
 request.setAttribute("id", " admin1");<br>
 session.setAttribute("id", " admin2");<br>
-application.setAttribute("id", " admin3");<br>
+application.setAttribute("id", "admin3");<br>
 
-${id}의 출력은 ==> admin1값이 출력된다.
+${id}의 출력은 ==> admin1값이 출력된다.<br>
+한페이지에서 저장하고 사용하려면 request 모든 페이지에서 사용하려면 application, session을 사용하다.<br>
+
+***
+
+## **Core**<br>
+**1. 변수 선언** <br>
+<c:set var="id" value="admin"> c가 나오면 변수를 선언할 수 있음<br>
+==> REQUEST.setAttribute("id",admin) 와 똑같은 말<br>
+id = var(키명)<br>
+admin = value<br>			
+**2. 제어문**<br>
+2-1) for 문 <br>
+<c:if test="조건문"> <br>
+<c:for var="i" begin="1" end="10" step="1">  == for(int i=1;i<=10;i++) <br>
+* end는 포함된 숫자 이다.<br>
+* step은 '증가'는 가능하지만 '감소'는 **불가능** 하다 <br>
+* step="1"은 생략이 가능하다 (default 자동 1씩 증가) <br>
+
+2-2) for each 문 <br>
+<c:forEach var="vo" items="list"><br>
+* items ==> 배열,컬렉션에 사용이 가능하다<br>
+
+Ex) <br>
+String color="red,green,blue,black,yellow";<br>
+StringTokenizer st=new StringTokenizer(color,",")<br>
+
+<c:forTokens var="s" value="red,green,blue,black,yellow"<br>
+ delims=","><br>
+delims = 구분 문자<br>
+
+2-3) Switch문장<br>
+ <c:choose><br>
+<c:when test=="조건">처리문장</c:when><br>
+<c:when test=="조건">처리문장</c:when><br>
+<c:when test=="조건">처리문장</c:when><br>
+
+<c:otherwise>디폴트(조건이 없는 경우)</c:otherwise><br>
+</c:choose><br>
+
+**JSTL (Java Standard Tag Library)** <br>
+*자바의 문법을 태그형으로 제공 <br>
+
+**JSTL 속성)**<br> 
+- core : 변수 설정, 제어문, URL, 파일 이동
+- fomat: 문자 변환, 날짜 변환, 숫자 변환
+- fn : 문자열 함수, 컬렉션 함수를 제어
+- xml: xml  파싱
+- sql: 오라클 연결<br>
+
+2-4) if 문<br>
+<c:if> ==============<c:else>가 없다<br>
+3. 파일 이름<br>
+<c:redirect url="이동할 주소"> response.sendRefirect("");<br>
+<c:import> <br>
