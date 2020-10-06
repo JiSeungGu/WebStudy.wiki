@@ -19,9 +19,9 @@ EL + JSTL ==> 스피링에서는 출력용으로 사용 <br>
   => ${requestScope.변수} =>  1) request 2) application 3)session 에 저장할 수 있다.<br>
 
 ## EL<br>
-*1)Scope => 어디에 저장된 데이터
-= requestScope.키명
-= sessionScope.키명
+    *1)Scope => 어디에 저장된 데이터
+    = requestScope.키명
+    = sessionScope.키명
 ## ${} 출력 방법 <p>
     String name="홍길동";
     String sex="남자";
@@ -58,33 +58,35 @@ ${id}의 출력은 ==> admin1값이 출력된다.<br>
 한페이지에서 저장하고 사용하려면 request 모든 페이지에서 사용하려면 application, session을 사용하다.<br>
 
 
-### EL 에서 사용하는 연산자<br>
+## EL 에서 사용하는 연산자<br>
 
-산술연산자<br>
-> = + : 순수하게 숫자만 계산<br>
-=   $(10+"10") = 20<br>
-=   $(10+10) = 20<br>
-=   $(10+null) = 10  (산술연산자에서 null값을 0으로 처리<br>
-=   $(10+"10 ") => 오류 <br>
+### 산술연산자<br>
+    > = + : 순수하게 숫자만 계산<br>
+    =   $(10+"10") = 20<br>
+    =   $(10+10) = 20<br>
+    =   $(10+null) = 10  (산술연산자에서 null값을 0으로 처리<br>
+    =   $(10+"10 ") => 오류 <br>
 
 
-/ : 0으로 나눌 수 없다, 정수/정수 =  실수(5/2=2.5)<br>
+/ : 0으로 나눌 수 없다, 정수/정수 =  실수(5/2=2.5)
 
-=비교 연산자 :결과값 (true/false) =>조건문<br>
-== : 문자열도 ==으로 비교한다 ${id='admin'}<br>
-     $(id eq 'admin'}<br>
-==equals<br>
-!= : 문자열도 !=으로 비교한다 &{id != 'admin'}<br>
-$(id ne 'admin')<br>
-==not equals<br>
-< lg<br>
-> gt<br>
-<= le<br>
-> ge<br>
-		= 논리
-		= Empty
-		= 삼항
-		= 부정 연산자
+### 비교연산자
+    =비교 연산자 :결과값 (true/false) =>조건문
+    == : 문자열도 ==으로 비교한다 ${id='admin'}
+
+    $(id eq 'admin'}
+    ==equals
+    != : 문자열도 !=으로 비교한다 &{id != 'admin'}
+
+    $(id ne 'admin')
+    !=not equals
+
+    비교
+    < 표현식 lg
+    > 표현식 gt
+    <=표현식 le
+    > 표현식 ge
+
 
 ***
 
