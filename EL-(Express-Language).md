@@ -18,22 +18,27 @@ EL + JSTL ==> 스피링에서는 출력용으로 사용 <br>
   => ${자바의 일반변수(X)}<br>
   => ${requestScope.변수} =>  1) request 2) application 3)session 에 저장할 수 있다.<br>
 
+## EL<br>
+*1)Scope => 어디에 저장된 데이터
+= requestScope.키명
+= sessionScope.키명
 ## ${} 출력 방법 <p>
-    String name="홍길동";<br>
-    String sex="남자";<br>
-    **(일반 JSP)** <%=name %><br>
-    **(EL  형식)** <br>
-방법 1) <br>
-request.setAttribute("name",name);<br>
-request.setAttribute("sex",sex);<br>
+    String name="홍길동";
+    String sex="남자";
+    **(일반 JSP)** <%=name %>
+    **(EL  형식)**
 
-방법 2)<br>
-session.setAttribue("name",name);<br>
-session.setAttribue("sex",sex);<br>
+    방법 1) 
+    request.setAttribute("name",name);
+    request.setAttribute("sex",sex);
 
-방법 3) <br>
-application.setAttribute("name",name);<br>
-application.setAttribute("sex",sex);<br>
+    방법 2)
+    session.setAttribue("name",name);
+    session.setAttribue("sex",sex);
+
+    방법 3)
+    application.setAttribute("name",name);
+    application.setAttribute("sex",sex);
 
 출력 방법)
 이름:${name}, 성별:${sex}<br>
