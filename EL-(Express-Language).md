@@ -107,7 +107,7 @@ ${id}의 출력은 ==> admin1값이 출력된다.<br>
     * step은 '증가'는 가능하지만 '감소'는 **불가능** 하다 <br>
     * step="1"은 생략이 가능하다 (default 자동 1씩 증가) <br>
 
-2-2) for each 문 <br>
+### 2-2) for each 문 <br>
 
     <c:forEach var="vo" items="list">
     * items ==> 배열,컬렉션에 사용이 가능하다
@@ -129,10 +129,46 @@ ${id}의 출력은 ==> admin1값이 출력된다.<br>
     <c:otherwise>디폴트(조건이 없는 경우)</c:otherwise>
     </c:choose>
 
-**JSTL (Java Standard Tag Library)** <br>
-*자바의 문법을 태그형으로 제공 <br>
+    *문자열 자르기
+    <c:forTokens var="" value="id|sex|name|pwd" delims="|">
+ 
 
-**JSTL 속성)**<br> 
+###  2-4)URL 화면이동 
+
+    <c:redirect url="이동할 주소"> response.sendRefirect("");
+
+
+## 3.fmt : 변환 
+
+### 3-1)날짜 변환
+    
+    <fmt:formatData value="변경된 날짜 데이터" pattern="">
+        년도 : yyyy  (2자리는 yy)
+        월   : M, MM (대문자) M => (1,2,3,....,10,11,12) . MM => (01,02,03...10,11,12)
+        일   : dd
+       시간  : HH
+        분   : mm (소문자)
+        초   : ss 
+       ==========================> SimpleDataFormat(pattern에 지정된 형식)
+
+### 3-2) 숫자 변환
+    
+    <fmt:formatNumber value="변경할 숫자" pattern="00,000">
+        오라클 :9 , 자바 :0 으로 표현 
+    예)<fmt : formatNumber value="900000" pattern="00.000"> => 90,000
+       <fmt : ~> ==> out.println()
+
+### 3-3) function(fn) : Strin메소드 호출
+
+    length(), subString(), split(), trim(), toUpperCase()
+    tolowerCase(), replace(), indexOf(),  startwith(), endwith()
+    =====================================JavaScript
+    ${fn:length("abcdefg")}
+    ${fn:substring(문자열,1,5)}
+**JSTL (Java Standard Tag Library)** 
+*자바의 문법을 태그형으로 제공 
+
+**JSTL 속성)**
 - core : 변수 설정, 제어문, URL, 파일 이동
 - fomat: 문자 변환, 날짜 변환, 숫자 변환
 - fn : 문자열 함수, 컬렉션 함수를 제어
@@ -141,6 +177,3 @@ ${id}의 출력은 ==> admin1값이 출력된다.<br>
 
 2-4) if 문<br>
 <c:if> ==============<c:else>가 없다<br>
-3. 파일 이름<br>
-<c:redirect url="이동할 주소"> response.sendRefirect("");<br>
-<c:import> <br>
