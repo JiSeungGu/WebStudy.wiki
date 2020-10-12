@@ -26,7 +26,7 @@ _callback함수란, 프로그래머가 호출하는 메소드가 아니라 시�
 - 사용자 요청시에 처리가 되는 영역
 - 사용자 요청을 받으면 *_Model 클래스를 찾아_ Model클래스를 통해서 요청 처리후에 결과값을 request,session에 담은 후에
 해당 JSP를 찾아 Request를 전송한다. <br>
-**ODEL 클래스를 찾기위해서** application.xml 에 등록된 beand을 Map으로 받아 클래스 할당후에 받는다
+**MODEL 클래스를 찾기위해서** application.xml 에 등록된 beand을 Map으로 받아 클래스 할당후에 받는다
 
 > Servlet Container는 Service에서는 HttpServletRequest, HttpServletRespo1nse 두 객체를 생성한다.
 
