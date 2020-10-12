@@ -11,6 +11,17 @@ HTML 변경 시 servlet을 재 컴파일 해야하는 단점.
 
 - **새로고침, 화면이 이동 할때마다 Destroy를 호출 하여 메모리를 회수하며 새로운 서블릿,JSP를 생성한다**
 
+### 1-1)Servlet 생명주기
+
+1. 요청이 오면, Servlet 클래스가 로딩되어 **요청에 대한 Servlet 객체**가 생성
+
+2. 서버는 init() 메소드를 호출해서 **Servlet을 초기화** 
+
+3. service() 메소드를 호출해서 Servlet이 **브라우저 요청을 처리**
+
+4. service() 메소드는 특정 **HTTP요청(GET,POST등)을 처리**하는 메소드 Request,Response 호출
+
+5. 서버는 Destroy() 메소드를 호출하여 **Servlet을 제거**
 
 ### 2)Servlet 메소드 역할
 
@@ -28,9 +39,22 @@ _callback함수란, 프로그래머가 호출하는 메소드가 아니라 시�
 해당 JSP를 찾아 Request를 전송한다. <br>
 **MODEL 클래스를 찾기위해서** application.xml 에 등록된 beand을 Map으로 받아 클래스 할당후에 받는다
 
-> Servlet Container는 Service에서는 HttpServletRequest, HttpServletRespo1nse 두 객체를 생성한다.
+> Servlet Container는 Service에서는 HttpServletRequest, HttpServletResponse 두 객체를 생성한다.
 
-## 3)web.xml
+***
+
+### 3)SendRedirect , Forward 방식 
+**SendRedirect**
+- sendRedirect 방식에서는 모든 파라미터 정보를 제외하고 단순 페이지만 호출
+
+
+**Forward**
+- forward에서는 A.jsp -> Servlet -> B.jsp로 넘어감에 따라 A.jsp가 가지고 있는 파라미터 정보를 가지고 B.jsp로 넘겨준다.
+- **RequestDispatcher** 없이 forward하게 되면 A.jsp -> Servlet -> B.jsp로 넘어가지만 그 다음 단계에서 A.jsp의 파라미터를 별도로 저장하지 않는다면 소실된다. 즉,**파라미터 정보 유지를 위해 RequestDispatcher를 사용한다**
+
+
+
+## 4)web.xml
      
 - Servlet, Error page, Listener, Fillter, 보안 설정 등 웹 애플리케이션의 설정 파일이다.
 - URL과 실제 서블릿의 매핑 정보도 갖고 있다.
