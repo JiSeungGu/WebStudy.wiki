@@ -54,11 +54,30 @@ _callback함수란, 프로그래머가 호출하는 메소드가 아니라 시�
 
 
 
-## 4)web.xml
+### 4)web.xml
      
 - Servlet, Error page, Listener, Fillter, 보안 설정 등 웹 애플리케이션의 설정 파일이다.
 - URL과 실제 서블릿의 매핑 정보도 갖고 있다.
 - 하나의 웹 애플리케이션에 하나만 존재
 - 보통 Web Document Root 에 WEB-INF 디렉터리 아래에 있다.
 
-### web.xml dtd 역할 
+## web.xml dtd 역할 
+
+- **Servlet-name** : Servlet 과 Servlet-mapping 을 연결해줄 수 있게 연결고리 같은 역할을 하며 XML내부에서만 사용하는 이름 이므로 임의로 지정
+
+- **Servlet-class** : 서블릿 클래스 파일을 호출할 수 있는 역할이며, 서블릿 클래스 파일의 위치와 클래스 파일명을 작성.
+
+- **url-pattern** : 클라이언트가 요청한 URL의 주소형식이 명시된 URL 패턴과 동일한지 비교하는 역할. Ex) .do 가 맞는지.
+
+### 1) 웹 컨테이너 인식 순서
+
+1. Servlet-mapping에서 url-pattern을 통해 사용자가 요청한 URL과 비교
+
+2. 동일할 경우 Servlet-mapping 의 servlet-name을 통해 servlet 내의 servlet_name과 일치하는 servlet-name을 찾는다.
+
+3. 일치하는 Servlet-name이 있을 경우 해당 Servlet-name 의 Servlet-class를 호출한다 
+
+**이 과정을 URL과 Servlet을 Mapping한다고한다.**
+
+매핑방법 2가지 - XML , Annotation
+
