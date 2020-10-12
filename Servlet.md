@@ -33,9 +33,10 @@ HTML 변경 시 servlet을 재 컴파일 해야하는 단점.
 - 
 - 
 
-### 2)Servlet 메소드 역할
+
 
 ***
+### 2)Servlet 메소드 역할
 
 **public void init()**<br>
 - XML의 데이터를 읽어서 Map에 저장 (Controller가 기억하고 있다가 요청 하면 바로 모델 클래스를 찾을 수 있게 한다
