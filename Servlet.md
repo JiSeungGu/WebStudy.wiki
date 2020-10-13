@@ -68,12 +68,18 @@ _callback함수란, 프로그래머가 호출하는 메소드가 아니라 시�
 - 현재 실행중인 페이지와 Forwad에 의해 호출될 페이지는 request와 response 객체를 공유
 
 
+***
+
 ### 4)web.xml
      
 - Servlet, Error page, Listener, Fillter, 보안 설정 등 웹 애플리케이션의 설정 파일이다.
 - URL과 실제 서블릿의 매핑 정보도 갖고 있다.
 - 하나의 웹 애플리케이션에 하나만 존재
 - 보통 Web Document Root 에 WEB-INF 디렉터리 아래에 있다.
+
+
+
+***
 
 ## web.xml dtd 역할 
 
