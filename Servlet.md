@@ -57,12 +57,14 @@ _callback함수란, 프로그래머가 호출하는 메소드가 아니라 시�
 ### 3)SendRedirect , Forward 방식 
 **SendRedirect**
 - sendRedirect 방식에서는 모든 파라미터 정보를 제외하고 단순 페이지만 호출
+- 웹 브라우저는 URL을 지시된 주소로 바꾸고 그 주소로 이동, 다른 웹 컨테이너에 있는 주소로 이동이 가능
+- 새로운 페이지에서는 request와 response객체가 새롭게 생성된다.
 
 
 **Forward**
 - forward에서는 A.jsp -> Servlet -> B.jsp로 넘어감에 따라 A.jsp가 가지고 있는 파라미터 정보를 가지고 B.jsp로 넘겨준다.
 - **RequestDispatcher** 없이 forward하게 되면 A.jsp -> Servlet -> B.jsp로 넘어가지만 그 다음 단계에서 A.jsp의 파라미터를 별도로 저장하지 않는다면 소실된다. 즉,**파라미터 정보 유지를 위해 RequestDispatcher를 사용한다**
-
+- 현재 실행중인 페이지와 Forwad에 의해 호출될 페이지는 request와 response 객체를 공유
 
 
 ### 4)web.xml
