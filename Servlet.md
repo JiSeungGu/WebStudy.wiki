@@ -64,6 +64,7 @@ _callback함수란, 프로그래머가 호출하는 메소드가 아니라 시�
 **Forward**
 - forward에서는 A.jsp -> Servlet -> B.jsp로 넘어감에 따라 A.jsp가 가지고 있는 파라미터 정보를 가지고 B.jsp로 넘겨준다.
 - **RequestDispatcher** 없이 forward하게 되면 A.jsp -> Servlet -> B.jsp로 넘어가지만 그 다음 단계에서 A.jsp의 파라미터를 별도로 저장하지 않는다면 소실된다. 즉,**파라미터 정보 유지를 위해 RequestDispatcher를 사용한다**
+- URL은 변경하지 않음
 - 현재 실행중인 페이지와 Forwad에 의해 호출될 페이지는 request와 response 객체를 공유
 
 
